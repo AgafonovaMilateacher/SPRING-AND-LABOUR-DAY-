@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Words – Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D62728;
+    --blue: #1a3a6b;
+    --white: #FFFFFF;
+    --gold: #F5C842;
+    --card-bg: rgba(255,255,255,0.95);
+    --radius: 16px;
+    --shadow: 0 8px 32px rgba(26,58,107,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #e8f0f8 url('background.png') center/cover no-repeat fixed;
+    color: #1a1a2e;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: rgba(255,255,255,0.25);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .page-wrap { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+  header {
+    background: linear-gradient(135deg, #D62728 0%, #b71c1c 40%, #1a3a6b 100%);
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #D62728, #FFFFFF, #1a3a6b);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 22px 28px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem; font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .tabs-bar {
+    background: rgba(26,58,107,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: flex; justify-content: center;
+    padding: 0 16px;
+    position: sticky; top: 0; z-index: 100;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: none; border: none;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 16px 22px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .content { flex: 1; padding: 36px 20px 60px; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: #1a3a6b;
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .card-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .card-nav-btn {
+    background: linear-gradient(135deg, var(--blue), #2a5298);
+    color: #fff;
+    border: none; border-radius: 50px;
+    padding: 12px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; cursor: pointer;
+    transition: transform 0.15s;
+    font-size: 0.9rem;
+  }
+  .card-nav-btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .card-nav-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+  .card-counter {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 0.95rem;
+  }
+
+  /* ── TAB 1 – FLIP CARDS ── */
+  .single-card-wrap { max-width: 500px; margin: 0 auto; }
+  .flip-card-single {
+    height: 280px;
+    perspective: 900px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .flip-inner-single {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+    border-radius: var(--radius);
+  }
+  .flip-card-single.flipped .flip-inner-single { transform: rotateY(180deg); }
+  .flip-front-single, .flip-back-single {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .flip-front-single { background: linear-gradient(135deg, #1a3a6b, #2a5298); color: #fff; }
+  .flip-back-single { background: linear-gradient(135deg, #D62728, #c62828); color: #fff; transform: rotateY(180deg); }
+  .flip-front-single .word-en { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; }
+  .flip-front-single .pron { font-size: 1.1rem; color: var(--gold); font-weight: 500; }
+  .flip-front-single .hint { font-size: 0.85rem; opacity: 0.6; margin-top: 8px; }
+  .flip-back-single .word-ru { font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 800; }
+  .flip-back-single .example { font-size: 0.95rem; line-height: 1.6; opacity: 0.93; font-style: italic; }
+
+  /* ── TAB 2 – LISTEN & MATCH ── */
+  #tab2 .instructions {
+    text-align: center;
+    color: #1a3a6b;
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .match-field {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    background: rgba(255,255,255,0.5);
+    border: 3px dashed rgba(26,58,107,0.3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    touch-action: none;
+  }
+  .match-item {
+    position: absolute;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    transition: box-shadow 0.3s;
+    user-select: none;
+    z-index: 1;
+    touch-action: none;
+  }
+  .match-item:active { cursor: grabbing; }
+  .match-item.dragging {
+    opacity: 0.85;
+    transform: scale(1.05);
+    z-index: 100;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .match-item.audio-item {
+    background: linear-gradient(135deg, #1a3a6b, #2a5298);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+  }
+  .match-item.audio-item .audio-icon {
+    font-size: 2.2rem;
+    pointer-events: none;
+  }
+  .match-item.definition-item {
+    background: var(--card-bg);
+    color: #1a1a2e;
+    max-width: 280px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .matched-pair {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: grab;
+    z-index: 5;
+    touch-action: none;
+    transition: transform 0.2s;
+  }
+  .matched-pair:active { cursor: grabbing; }
+  .matched-pair.dragging {
+    opacity: 0.9;
+    transform: scale(1.03);
+    z-index: 100;
+  }
+
+  .vertical-tape {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    margin: -2px 0;
+    z-index: 10;
+  }
+  .tape-strip {
+    position: absolute;
+    left: 0; right: 0;
+    top: 0; bottom: 0;
+    background: linear-gradient(90deg, 
+      rgba(255,200,100,0.55) 0%, 
+      rgba(255,220,150,0.75) 50%,
+      rgba(255,200,100,0.55) 100%
+    );
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .tape-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: radial-gradient(circle at 35% 35%, rgba(255,210,130,0.95) 0%, rgba(240,170,70,0.9) 100%);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .tape-undo-btn {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    pointer-events: all;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    z-index: 25;
+    right: -10px;
+    top: -10px;
+  }
+  .tape-undo-btn:hover {
+    transform: scale(1.15);
+    background: #b71c1c;
+  }
+
+  .match-score {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--blue);
+    margin-top: 16px;
+  }
+
+  /* ── TAB 3 – QUIZ ── */
+  .quiz-wrap { max-width: 700px; margin: 0 auto; }
+  .quiz-question-block {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .quiz-q-num { font-size: 0.78rem; font-weight: 700; color: var(--red); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .quiz-def { font-size: 1.05rem; line-height: 1.6; font-weight: 500; color: #1a1a2e; margin-bottom: 20px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opt {
+    background: #f0f4ff;
+    border: 2px solid #d0d8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--blue);
+  }
+  .quiz-opt:hover:not(:disabled) { background: #d6e0ff; border-color: var(--blue); }
+  .quiz-opt.correct { background: #d4f5e2; border-color: #27ae60; color: #1a6b3a; }
+  .quiz-opt.wrong { background: #ffd6d6; border-color: var(--red); color: #7a1a1a; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .quiz-nav-btn {
+    background: linear-gradient(135deg, var(--blue), #2a5298);
+    color: #fff;
+    border: none; border-radius: 50px;
+    padding: 11px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .quiz-nav-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .quiz-nav-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+  .quiz-progress { font-size: 0.85rem; font-weight: 600; color: var(--blue); }
+  .quiz-score-panel { text-align: center; background: var(--card-bg); border-radius: var(--radius); padding: 40px 32px; box-shadow: var(--shadow); }
+  .quiz-score-panel h2 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--blue); margin-bottom: 12px; }
+  .quiz-score-num { font-size: 3.5rem; font-weight: 900; font-family: 'Montserrat', sans-serif; color: var(--red); }
+  .quiz-restart-btn {
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--red), #c62828);
+    color: #fff; border: none; border-radius: 50px;
+    padding: 13px 36px;
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    cursor: pointer; font-size: 1rem;
+  }
+
+  /* ── TAB 4 – SPELLING ── */
+  .spell-wrap { max-width: 700px; margin: 0 auto; }
+  .spell-card { background: var(--card-bg); border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .spell-word-num { font-size: 0.75rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .spell-definition { font-size: 1rem; line-height: 1.6; color: #1a1a2e; margin-bottom: 20px; font-weight: 500; }
+  .spell-target {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    min-height: 56px;
+    border: 2px dashed #b0b8d8;
+    border-radius: 12px; padding: 10px 14px;
+    margin-bottom: 16px;
+    background: #f7f9ff;
+    align-items: center;
+  }
+  .spell-target.correct-border { border-color: #27ae60; border-style: solid; background: #f0fdf4; }
+  .spell-target.wrong-border { border-color: var(--red); border-style: solid; background: #fff5f5; }
+  .spell-letters { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; align-items: center; }
+  .letter-tile {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #1a3a6b, #2a5298);
+    color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem; font-weight: 900;
+    cursor: grab; user-select: none;
+    box-shadow: 0 3px 8px rgba(26,58,107,0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-transform: uppercase;
+  }
+  .letter-tile:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(26,58,107,0.35); }
+  .letter-tile.dragging { opacity: 0.5; }
+  .letter-tile.in-target { background: linear-gradient(135deg, #D62728, #c62828); cursor: grab; }
+  .spell-actions { display: flex; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+  .spell-check-btn { background: linear-gradient(135deg, var(--gold), #e8b800); color: #1a1a2e; border: none; border-radius: 50px; padding: 11px 28px; font-family: 'Montserrat', sans-serif; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
+  .spell-reset-btn { background: rgba(26,58,107,0.15); color: var(--blue); border: 1.5px solid rgba(26,58,107,0.3); border-radius: 50px; padding: 11px 22px; font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+  .spell-try-again-btn { background: linear-gradient(135deg, var(--red), #c62828); color: #fff; border: none; border-radius: 50px; padding: 11px 28px; font-family: 'Montserrat', sans-serif; font-weight: 800; cursor: pointer; font-size: 0.9rem; display: none; }
+  .spell-try-again-btn.show { display: inline-block; }
+  .spell-feedback { font-weight: 700; font-size: 0.9rem; margin-top: 8px; min-height: 20px; }
+  .spell-feedback.ok { color: #27ae60; }
+  .spell-feedback.err { color: var(--red); }
+
+  /* ── TAB 5 – TRANSLATE ── */
+  .trans-wrap { max-width: 600px; margin: 0 auto; }
+  .trans-card { background: var(--card-bg); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .trans-ru-word { font-family: 'Montserrat', sans-serif; font-size: 1.7rem; font-weight: 900; color: var(--blue); margin-bottom: 6px; }
+  .trans-hint { font-size: 0.8rem; color: #888; margin-bottom: 16px; }
+  .trans-input-row { display: flex; gap: 10px; align-items: center; }
+  .trans-input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 1rem; font-family: 'Inter', sans-serif;
+    border: 2px solid #c8d0ea;
+    border-radius: 10px; outline: none;
+    transition: border 0.2s;
+    color: #1a1a2e;
+    background: #f7f9ff;
+  }
+  .trans-input:focus { border-color: var(--blue); background: #fff; }
+  .trans-input.correct { border-color: #27ae60; background: #f0fdf4; }
+  .trans-input.wrong { border-color: var(--red); background: #fff5f5; }
+  .trans-submit-btn { background: linear-gradient(135deg, var(--blue), #2a5298); color: #fff; border: none; border-radius: 10px; padding: 12px 22px; font-family: 'Montserrat', sans-serif; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .trans-feedback { font-size: 0.88rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
+  .trans-feedback.ok { color: #27ae60; }
+  .trans-feedback.err { color: var(--red); }
+  .trans-score-bar { text-align: center; color: var(--blue); font-weight: 600; margin-bottom: 20px; font-size: 0.9rem; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: linear-gradient(135deg, #1a3a6b 0%, #2a5298 100%);
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    padding: 20px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+  }
+  .site-footer::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #D62728, #FFFFFF, #1a3a6b);
+  }
+  .site-footer .footer-name {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 14px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    opacity: 0.9;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    header h1 { font-size: 1.4rem; letter-spacing: 1px; }
+    header p { font-size: 0.75rem; }
+    .header-inner { padding: 16px 20px; }
+    .tab-btn { padding: 12px 10px; font-size: 0.68rem; letter-spacing: 0; }
+    .content { padding: 20px 12px 40px; }
+    .section-title { font-size: 1.15rem; margin-bottom: 20px; }
+    .flip-card-single { height: 240px; }
+    .flip-front-single .word-en { font-size: 1.6rem; }
+    .flip-back-single .word-ru { font-size: 1.3rem; }
+    .flip-back-single .example { font-size: 0.85rem; }
+    .card-nav-btn { padding: 10px 18px; font-size: 0.82rem; }
+    .match-field { height: 500px; }
+    #tab2 .instructions { font-size: 0.8rem; padding: 0 8px; }
+    .match-item.audio-item { width: 60px; height: 60px; }
+    .match-item.audio-item .audio-icon { font-size: 1.8rem; }
+    .match-item.definition-item { max-width: 220px; font-size: 0.82rem; padding: 12px 14px; }
+    .tape-undo-btn { width: 40px; height: 40px; font-size: 1.3rem; }
+    .match-score { font-size: 1rem; }
+    .quiz-question-block { padding: 20px; }
+    .quiz-options { grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt { padding: 14px 16px; font-size: 0.9rem; }
+    .quiz-def { font-size: 0.95rem; }
+    .quiz-score-num { font-size: 2.5rem; }
+    .spell-card { padding: 20px; }
+    .letter-tile { width: 38px; height: 38px; font-size: 1rem; }
+    .spell-actions { gap: 8px; }
+    .spell-check-btn, .spell-reset-btn, .spell-try-again-btn { padding: 10px 18px; font-size: 0.82rem; }
+    .trans-card { padding: 20px; }
+    .trans-ru-word { font-size: 1.4rem; }
+    .trans-input { padding: 14px; font-size: 1rem; }
+    .trans-submit-btn { padding: 14px 18px; }
+    .site-footer { font-size: 0.78rem; padding: 16px 20px; }
+  }
+
+  @media (max-width: 380px) {
+    .tab-btn { padding: 10px 6px; font-size: 0.62rem; }
+    .match-field { height: 450px; }
+    .match-item.definition-item { max-width: 180px; font-size: 0.75rem; }
+    .letter-tile { width: 34px; height: 34px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>SPRING AND LABOUR DAY</h1>
+      <p>Vocabulary</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab(0)">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="switchTab(1)">🎧 Listen & Match</button>
+  <button class="tab-btn" onclick="switchTab(2)">📝 Quiz</button>
+  <button class="tab-btn" onclick="switchTab(3)">🔤 Spelling</button>
+  <button class="tab-btn" onclick="switchTab(4)">🌍 Translate</button>
+</nav>
+
+<div class="content">
+
+  <div class="tab-panel active" id="tab1">
+    <div class="section-title">Click a card to flip it</div>
+    <div class="single-card-wrap">
+      <div class="flip-card-single" id="flip-card-single">
+        <div class="flip-inner-single">
+          <div class="flip-front-single" id="flip-front-single"></div>
+          <div class="flip-back-single" id="flip-back-single"></div>
+        </div>
+      </div>
+      <div class="card-nav">
+        <button class="card-nav-btn" id="prev-card-btn" onclick="prevCard()">← Previous</button>
+        <span class="card-counter" id="card-counter">1 / 6</span>
+        <button class="card-nav-btn" id="next-card-btn" onclick="nextCard()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab2">
+    <div class="section-title">Listen & Match</div>
+    <p class="instructions">Drag the  button onto a definition. When close enough, they'll stick together with tape. You can move matched pairs around!</p>
+    <div class="match-field" id="match-field"></div>
+    <div class="match-score" id="match-score">Matched: 0 / 6</div>
+  </div>
+
+  <div class="tab-panel" id="tab3">
+    <div class="section-title">Choose the Right Word</div>
+    <div class="quiz-wrap">
+      <div id="quiz-container"></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab4">
+    <div class="section-title">Build the Word</div>
+    <div class="spell-wrap">
+      <div class="spell-card" id="spell-card-single"></div>
+      <div class="card-nav">
+        <button class="card-nav-btn" id="prev-spell-btn" onclick="prevSpelling()">← Previous</button>
+        <span class="card-counter" id="spell-counter">1 / 6</span>
+        <button class="card-nav-btn" id="next-spell-btn" onclick="nextSpelling()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab5">
+    <div class="section-title">Write the English Word</div>
+    <div class="trans-wrap">
+      <div class="trans-score-bar" id="trans-score">Correct: 0 / 6</div>
+      <div class="trans-card" id="trans-card-single"></div>
+      <div class="card-nav">
+        <button class="card-nav-btn" id="prev-trans-btn" onclick="prevTranslate()">← Previous</button>
+        <span class="card-counter" id="trans-counter">1 / 6</span>
+        <button class="card-nav-btn" id="next-trans-btn" onclick="nextTranslate()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  Сайт создан: <span class="footer-name">Агафонова Людмила</span> | Блог учителя английского
+</footer>
+
+</div>
+
+<div class="confetti-container" id="confetti-container"></div>
+
+<script>
+const words = [
+  { 
+    en: "Solidarity", 
+    pron: "/ˌsɒl.ɪdær.ə.ti/", 
+    ru: "Солидарность",
+    def: "Unity and support between people who share the same goals.",
+    example: "The workers showed solidarity by standing together during the strike.",
+    defShort: "Unity and support between people who share the same goals."
+  },
+  { 
+    en: "Prominent", 
+    pron: "/ˈprɒm.ɪ.nənt/", 
+    ru: "Известный / Заметный",
+    def: "Important and well-known; easy to notice.",
+    example: "She is a prominent figure in the civil rights movement.",
+    defShort: "Important and well-known; easy to notice."
+  },
+  { 
+    en: "Strike", 
+    pron: "/straɪk/", 
+    ru: "Забастовка",
+    def: "A period when workers refuse to work in order to demand better conditions or pay.",
+    example: "Workers went on a general strike demanding an eight-hour working day.",
+    defShort: "A period when workers refuse to work in order to demand better conditions or pay."
+  },
+  { 
+    en: "To associate", 
+    pron: "/tə əˈsoʊ.si.eɪt/", 
+    ru: "Ассоциировать",
+    def: "To connect one thing in your mind with another.",
+    example: "People often associate the colour red with danger.",
+    defShort: "To connect one thing in your mind with another."
+  },
+  { 
+    en: "Commemorate", 
+    pron: "/kəˈmem.ə.reɪt/", 
+    ru: "Отмечать / Почтить память",
+    def: "To show honor to the memory of an important person or for a past event.",
+    example: "We commemorate the heroes who fought for our freedom every year.",
+    defShort: "To show honor to the memory of an important person or for a past event."
+  },
+  { 
+    en: "Struggles", 
+    pron: "/ˈstrʌɡ.əlz/", 
+    ru: "Борьба / Трудности",
+    def: "To experience difficulty.",
+    example: "She struggles with learning a new language, but never gives up.",
+    defShort: "To experience difficulty."
+  }
+];
+
+function fireConfetti(count = 80) {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#D62728','#1a3a6b','#F5C842','#FFFFFF','#2196F3','#4CAF50','#FF9800'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (8 + Math.random() * 8) + 'px';
+    el.style.height = (10 + Math.random() * 8) + 'px';
+    el.style.animationDuration = (1.8 + Math.random() * 2) + 's';
+    el.style.animationDelay = (Math.random() * 0.6) + 's';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    container.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+function switchTab(idx) {
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+
+// ── TAB 1 – FLIP CARDS ──
+let currentCardIdx = 0;
+function buildFlipCards() { updateFlipCard(); }
+function updateFlipCard() {
+  const w = words[currentCardIdx];
+  const front = document.getElementById('flip-front-single');
+  const back = document.getElementById('flip-back-single');
+  const counter = document.getElementById('card-counter');
+  const card = document.getElementById('flip-card-single');
+  front.innerHTML = `<div class="word-en">${w.en}</div><div class="pron">${w.pron}</div><div class="hint">tap to flip →</div>`;
+  back.innerHTML = `<div class="word-ru">${w.ru}</div><div class="example">"${w.example}"</div>`;
+  counter.textContent = `${currentCardIdx + 1} / ${words.length}`;
+  card.classList.remove('flipped');
+  document.getElementById('prev-card-btn').disabled = currentCardIdx === 0;
+  document.getElementById('next-card-btn').disabled = currentCardIdx === words.length - 1;
+}
+function prevCard() { if (currentCardIdx > 0) { currentCardIdx--; updateFlipCard(); } }
+function nextCard() { if (currentCardIdx < words.length - 1) { currentCardIdx++; updateFlipCard(); } }
+document.getElementById('flip-card-single').addEventListener('click', function(e) {
+  if (e.target.closest('.card-nav')) return;
+  this.classList.toggle('flipped');
+});
+
+// ── TAB 2 – LISTEN & MATCH ──
+let matchedCount = 0;
+const matchPairs = {};
+const SNAP_DISTANCE = 120;
+
+function buildMatch() {
+  const field = document.getElementById('match-field');
+  field.innerHTML = '';
+  matchedCount = 0;
+  Object.keys(matchPairs).forEach(k => delete matchPairs[k]);
+  updateMatchScore();
+
+  const fieldWidth = field.offsetWidth || 800;
+  const fieldHeight = field.offsetHeight || 700;
+
+  words.forEach((w, i) => {
+    const el = document.createElement('div');
+    el.className = 'match-item audio-item';
+    el.dataset.idx = i;
+    el.innerHTML = `<span class="audio-icon">🔊</span>`;
+    el.title = `Click to hear word ${i + 1}`;
+    
+    const maxX = fieldWidth - 100;
+    const maxY = (fieldHeight / 2) - 100;
+    const x = Math.max(20, Math.min(maxX, Math.random() * maxX));
+    const y = Math.max(20, Math.min(maxY, Math.random() * maxY));
+    
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    
+    el.addEventListener('click', (e) => {
+      if (el.dataset.wasDragged === 'true') {
+        el.dataset.wasDragged = 'false';
+        return;
+      }
+      speakWord(words[i].en);
+    });
+    
+    makeDraggable(el, field);
+    field.appendChild(el);
+  });
+
+  const defOrder = words.map((_, i) => i).sort(() => Math.random() - 0.5);
+  defOrder.forEach(di => {
+    const el = document.createElement('div');
+    el.className = 'match-item definition-item';
+    el.dataset.defidx = di;
+    el.textContent = words[di].defShort;
+    
+    const maxX = fieldWidth - 320;
+    const minY = (fieldHeight / 2) + 20;
+    const maxY = fieldHeight - 140;
+    const x = Math.max(20, Math.min(maxX, Math.random() * maxX));
+    const y = Math.max(minY, Math.min(maxY, minY + Math.random() * (maxY - minY)));
+    
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    
+    makeDraggable(el, field);
+    field.appendChild(el);
+  });
+}
+
+function makeDraggable(el, container) {
+  let startX, startY, origX, origY, isDragging = false, moved = false;
+  let pointerId = null;
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.target.classList.contains('tape-undo-btn')) return;
+    
+    isDragging = true;
+    moved = false;
+    pointerId = e.pointerId;
+    el.setPointerCapture(pointerId);
+    
+    const rect = el.getBoundingClientRect();
+    const contRect = container.getBoundingClientRect();
+    
+    startX = e.clientX;
+    startY = e.clientY;
+    origX = rect.left - contRect.left;
+    origY = rect.top - contRect.top;
+    
+    el.classList.add('dragging');
+    el.style.zIndex = 100;
+  });
+
+  el.addEventListener('pointermove', (e) => {
+    if (!isDragging || e.pointerId !== pointerId) return;
+    
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+      moved = true;
+    }
+    
+    const contRect = container.getBoundingClientRect();
+    let newX = origX + dx;
+    let newY = origY + dy;
+    
+    newX = Math.max(0, Math.min(newX, contRect.width - el.offsetWidth));
+    newY = Math.max(0, Math.min(newY, contRect.height - el.offsetHeight));
+    
+    el.style.left = newX + 'px';
+    el.style.top = newY + 'px';
+    
+    if (el.classList.contains('audio-item') && !el.dataset.inPair) {
+      checkProximity(el, container);
+    }
+  });
+
+  const endDrag = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    el.classList.remove('dragging');
+    el.style.zIndex = el.dataset.inPair ? 5 : 1;
+    
+    if (moved) {
+      el.dataset.wasDragged = 'true';
+    }
+    
+    try { el.releasePointerCapture(pointerId); } catch(err) {}
+  };
+
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+}
+
+function checkProximity(audioEl, container) {
+  const audioRect = audioEl.getBoundingClientRect();
+  const contRect = container.getBoundingClientRect();
+  const audioCenterX = audioRect.left + audioRect.width / 2 - contRect.left;
+  const audioCenterY = audioRect.top + audioRect.height / 2 - contRect.top;
+  
+  const defItems = container.querySelectorAll('.match-item.definition-item:not([data-in-pair])');
+  
+  for (const defEl of defItems) {
+    const defRect = defEl.getBoundingClientRect();
+    const defCenterX = defRect.left + defRect.width / 2 - contRect.left;
+    const defCenterY = defRect.top + defRect.height / 2 - contRect.top;
+    
+    const distance = Math.sqrt(
+      Math.pow(audioCenterX - defCenterX, 2) + 
+      Math.pow(audioCenterY - defCenterY, 2)
+    );
+    
+    if (distance < SNAP_DISTANCE) {
+      const audioIdx = Number(audioEl.dataset.idx);
+      const defIdx = Number(defEl.dataset.defidx);
+      
+      if (audioIdx === defIdx) {
+        snapTogether(audioEl, defEl, audioIdx, defIdx, container);
+      }
+      break;
+    }
+  }
+}
+
+function snapTogether(audioEl, defEl, audioIdx, defIdx, container) {
+  matchPairs[audioIdx] = defIdx;
+  matchedCount++;
+  updateMatchScore();
+  
+  const contRect = container.getBoundingClientRect();
+  const audioRect = audioEl.getBoundingClientRect();
+  const defRect = defEl.getBoundingClientRect();
+  
+  const centerX = (audioRect.left + audioRect.width / 2 + defRect.left + defRect.width / 2) / 2 - contRect.left;
+  const topY = Math.min(audioRect.top, defRect.top) - contRect.top - 10;
+  
+  const pair = document.createElement('div');
+  pair.className = 'matched-pair';
+  pair.dataset.pairIdx = audioIdx;
+  pair.style.left = centerX + 'px';
+  pair.style.top = topY + 'px';
+  pair.style.transform = 'translateX(-50%)';
+  
+  const audioClone = audioEl.cloneNode(true);
+  audioClone.style.position = 'relative';
+  audioClone.style.left = 'auto';
+  audioClone.style.top = 'auto';
+  audioClone.dataset.inPair = 'true';
+  audioClone.dataset.idx = audioIdx;
+  audioClone.style.cursor = 'grab';
+  audioEl.remove();
+  
+  const defClone = defEl.cloneNode(true);
+  defClone.style.position = 'relative';
+  defClone.style.left = 'auto';
+  defClone.style.top = 'auto';
+  defClone.dataset.inPair = 'true';
+  defClone.dataset.defidx = defIdx;
+  defClone.style.cursor = 'grab';
+  defEl.remove();
+  
+  const tape = document.createElement('div');
+  tape.className = 'vertical-tape';
+  tape.innerHTML = `
+    <div class="tape-strip"></div>
+    <div class="tape-dot"></div>
+    <div class="tape-undo-btn" title="Undo pair">×</div>
+  `;
+  tape.querySelector('.tape-undo-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    undoMatch(audioIdx, pair, container);
+  });
+  
+  pair.appendChild(audioClone);
+  pair.appendChild(tape);
+  pair.appendChild(defClone);
+  container.appendChild(pair);
+  
+  makeDraggable(pair, container);
+  
+  audioClone.addEventListener('click', (e) => {
+    if (pair.dataset.wasDragged === 'true') {
+      pair.dataset.wasDragged = 'false';
+      return;
+    }
+    speakWord(words[audioIdx].en);
+  });
+  
+  if (matchedCount === words.length) {
+    setTimeout(() => fireConfetti(150), 500);
+  }
+}
+
+function undoMatch(audioIdx, pair, container) {
+  const defIdx = matchPairs[audioIdx];
+  if (defIdx === undefined) return;
+  
+  delete matchPairs[audioIdx];
+  matchedCount--;
+  updateMatchScore();
+  
+  const contRect = container.getBoundingClientRect();
+  const pairRect = pair.getBoundingClientRect();
+  const pairCenterX = pairRect.left + pairRect.width / 2 - contRect.left;
+  const pairTopY = pairRect.top - contRect.top;
+  
+  const audioEl = document.createElement('div');
+  audioEl.className = 'match-item audio-item';
+  audioEl.dataset.idx = audioIdx;
+  audioEl.innerHTML = `<span class="audio-icon">🔊</span>`;
+  audioEl.title = `Click to hear word ${audioIdx + 1}`;
+  audioEl.style.position = 'absolute';
+  audioEl.style.left = (pairCenterX - 35) + 'px';
+  audioEl.style.top = pairTopY + 'px';
+  audioEl.addEventListener('click', (e) => {
+    if (audioEl.dataset.wasDragged === 'true') {
+      audioEl.dataset.wasDragged = 'false';
+      return;
+    }
+    speakWord(words[audioIdx].en);
+  });
+  makeDraggable(audioEl, container);
+  
+  const defEl = document.createElement('div');
+  defEl.className = 'match-item definition-item';
+  defEl.dataset.defidx = defIdx;
+  defEl.textContent = words[defIdx].defShort;
+  defEl.style.position = 'absolute';
+  defEl.style.left = (pairCenterX - 140) + 'px';
+  defEl.style.top = (pairTopY + 100) + 'px';
+  makeDraggable(defEl, container);
+  
+  container.appendChild(audioEl);
+  container.appendChild(defEl);
+  
+  pair.remove();
+}
+
+function updateMatchScore() {
+  document.getElementById('match-score').textContent = `Matched: ${matchedCount} / ${words.length}`;
+}
+
+function speakWord(word) {
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(word);
+  utt.lang = 'en-GB';
+  utt.rate = 0.85;
+  speechSynthesis.speak(utt);
+}
+
+// ── TAB 3 – QUIZ ──
+let quizQuestions = [];
+let quizIdx = 0;
+let quizScore = 0;
+
+function buildQuiz() {
+  quizIdx = 0; quizScore = 0;
+  quizQuestions = words.map((w, i) => {
+    const distractors = words.filter((_, j) => j !== i)
+      .sort(() => Math.random() - 0.5).slice(0, 3).map(d => d.en);
+    const options = [...distractors, w.en].sort(() => Math.random() - 0.5);
+    return { def: w.def, answer: w.en, options };
+  }).sort(() => Math.random() - 0.5);
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  if (quizIdx >= quizQuestions.length) {
+    container.innerHTML = `
+      <div class="quiz-score-panel">
+        <h2>Quiz Complete!</h2>
+        <div class="quiz-score-num">${quizScore} / ${quizQuestions.length}</div>
+        <p style="color:#555;margin-top:10px">
+          ${quizScore === quizQuestions.length ? ' Perfect score!' : 'Keep practicing!'}
+        </p>
+        <button class="quiz-restart-btn" onclick="buildQuiz()">Try Again</button>
+      </div>`;
+    if (quizScore === quizQuestions.length) fireConfetti(150);
+    return;
+  }
+  const q = quizQuestions[quizIdx];
+  container.innerHTML = `
+    <div class="quiz-question-block">
+      <div class="quiz-q-num">Question ${quizIdx + 1} of ${quizQuestions.length}</div>
+      <div class="quiz-def">${q.def}</div>
+      <div class="quiz-options" id="quiz-opts">
+        ${q.options.map(o => `<button class="quiz-opt" onclick="selectAnswer(this,'${o.replace(/'/g,"\\'")}','${q.answer.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+      </div>
+    </div>
+    <div class="quiz-nav">
+      <span class="quiz-progress">Score: ${quizScore} / ${quizIdx}</span>
+      <button class="quiz-nav-btn" id="quiz-next" onclick="nextQuestion()" disabled>Next →</button>
+    </div>`;
+}
+
+function selectAnswer(btn, chosen, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    fireConfetti(50);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+  }
+  document.getElementById('quiz-next').disabled = false;
+}
+
+function nextQuestion() { quizIdx++; renderQuizQuestion(); }
+
+// ── TAB 4 – SPELLING ──
+let currentSpellIdx = 0;
+function buildSpelling() { currentSpellIdx = 0; updateSpellingCard(); }
+
+function updateSpellingCard() {
+  const w = words[currentSpellIdx];
+  const card = document.getElementById('spell-card-single');
+  // For spelling, use the base word without "to " prefix
+  const spellWord = w.en.replace(/^to\s+/i, '').replace(/\s/g, '');
+  const letters = spellWord.split('').map((l, i) => ({ l, id: `${currentSpellIdx}-${i}` }))
+    .sort(() => Math.random() - 0.5);
+
+  card.innerHTML = `
+    <div class="spell-word-num">Word ${currentSpellIdx + 1} of ${words.length}</div>
+    <div class="spell-definition">${w.def}</div>
+    <div class="spell-target" id="target-${currentSpellIdx}" ondragover="event.preventDefault()" ondrop="dropLetter(event,${currentSpellIdx})"></div>
+    <div class="spell-letters" id="letters-${currentSpellIdx}">
+      ${letters.map(({l, id}) => `
+        <div class="letter-tile" id="tile-${id}" draggable="true"
+          ondragstart="dragStart(event,'${id}')"
+          ondragend="dragEnd(event)"
+          onclick="clickLetter('${id}',${currentSpellIdx})"
+        >${l}</div>`).join('')}
+    </div>
+    <div class="spell-actions">
+      <button class="spell-check-btn" onclick="checkSpelling(${currentSpellIdx})">Check ✓</button>
+      <button class="spell-reset-btn" onclick="resetSpelling(${currentSpellIdx})">Reset</button>
+      <button class="spell-try-again-btn" id="try-again-${currentSpellIdx}" onclick="tryAgainSpelling(${currentSpellIdx})">Try Again</button>
+    </div>
+    <div class="spell-feedback" id="spell-fb-${currentSpellIdx}"></div>
+  `;
+
+  document.getElementById('spell-counter').textContent = `${currentSpellIdx + 1} / ${words.length}`;
+  document.getElementById('prev-spell-btn').disabled = currentSpellIdx === 0;
+  document.getElementById('next-spell-btn').disabled = currentSpellIdx === words.length - 1;
+}
+
+function prevSpelling() { if (currentSpellIdx > 0) { currentSpellIdx--; updateSpellingCard(); } }
+function nextSpelling() { if (currentSpellIdx < words.length - 1) { currentSpellIdx++; updateSpellingCard(); } }
+
+let draggingId = null;
+function dragStart(e, id) { draggingId = id; e.target.classList.add('dragging'); }
+function dragEnd(e) { e.target.classList.remove('dragging'); }
+
+function dropLetter(e, wi) {
+  e.preventDefault();
+  if (!draggingId) return;
+  const tile = document.getElementById(`tile-${draggingId}`);
+  if (!tile) return;
+  const target = document.getElementById(`target-${wi}`);
+  tile.classList.add('in-target');
+  target.appendChild(tile);
+  tile.onclick = () => returnLetter(draggingId, wi);
+  draggingId = null;
+}
+
+function clickLetter(id, wi) {
+  const tile = document.getElementById(`tile-${id}`);
+  const target = document.getElementById(`target-${wi}`);
+  const letters = document.getElementById(`letters-${wi}`);
+  if (target.contains(tile)) { returnLetter(id, wi); }
+  else { tile.classList.add('in-target'); target.appendChild(tile); tile.onclick = () => returnLetter(id, wi); }
+}
+
+function returnLetter(id, wi) {
+  const tile = document.getElementById(`tile-${id}`);
+  const letters = document.getElementById(`letters-${wi}`);
+  tile.classList.remove('in-target');
+  letters.appendChild(tile);
+  tile.onclick = () => clickLetter(id, wi);
+}
+
+function checkSpelling(wi) {
+  const target = document.getElementById(`target-${wi}`);
+  const fb = document.getElementById(`spell-fb-${wi}`);
+  const tryAgainBtn = document.getElementById(`try-again-${wi}`);
+  const tiles = Array.from(target.querySelectorAll('.letter-tile'));
+  const built = tiles.map(t => t.textContent).join('');
+  const expected = words[wi].en.replace(/^to\s+/i, '').replace(/\s/g, '');
+  const correct = built.toLowerCase() === expected.toLowerCase();
+  target.classList.toggle('correct-border', correct);
+  target.classList.toggle('wrong-border', !correct);
+  if (correct) {
+    fb.textContent = '✅ Correct!';
+    fb.className = 'spell-feedback ok';
+    fireConfetti(55);
+    tiles.forEach(t => { t.style.transition = 'opacity 0.4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 400); });
+    tryAgainBtn.classList.remove('show');
+  } else {
+    fb.textContent = `❌ Not quite. You wrote: "${built}". Try again!`;
+    fb.className = 'spell-feedback err';
+    tryAgainBtn.classList.add('show');
+  }
+}
+
+function tryAgainSpelling(wi) {
+  const target = document.getElementById(`target-${wi}`);
+  const letters = document.getElementById(`letters-${wi}`);
+  const fb = document.getElementById(`spell-fb-${wi}`);
+  const tryAgainBtn = document.getElementById(`try-again-${wi}`);
+  const tiles = Array.from(target.querySelectorAll('.letter-tile'));
+  tiles.forEach(t => {
+    t.classList.remove('in-target');
+    t.style.opacity = '1';
+    letters.appendChild(t);
+    const id = t.id.replace('tile-', '');
+    t.onclick = () => clickLetter(id, wi);
+  });
+  target.classList.remove('correct-border', 'wrong-border');
+  fb.textContent = '';
+  fb.className = 'spell-feedback';
+  tryAgainBtn.classList.remove('show');
+}
+
+function resetSpelling(wi) {
+  const target = document.getElementById(`target-${wi}`);
+  const letters = document.getElementById(`letters-${wi}`);
+  const tiles = Array.from(target.querySelectorAll('.letter-tile'));
+  tiles.forEach(t => {
+    t.classList.remove('in-target');
+    t.style.opacity = '1';
+    letters.appendChild(t);
+  });
+  target.classList.remove('correct-border', 'wrong-border');
+  document.getElementById(`spell-fb-${wi}`).textContent = '';
+  document.getElementById(`try-again-${wi}`).classList.remove('show');
+}
+
+// ── TAB 5 – TRANSLATE ──
+let currentTransIdx = 0;
+let transCorrect = 0;
+const transCompleted = new Set();
+
+function buildTranslate() {
+  currentTransIdx = 0; transCorrect = 0; transCompleted.clear();
+  updateTranslateCard(); updateTransScore();
+}
+
+function updateTranslateCard() {
+  const w = words[currentTransIdx];
+  const card = document.getElementById('trans-card-single');
+  const isCompleted = transCompleted.has(currentTransIdx);
+  card.innerHTML = `
+    <div class="trans-ru-word">${w.ru}</div>
+    <div class="trans-hint">Type the English word</div>
+    <div class="trans-input-row">
+      <input class="trans-input ${isCompleted ? 'correct' : ''}" id="trans-inp" type="text" 
+        placeholder="English…" value="${isCompleted ? w.en : ''}"
+        ${isCompleted ? 'disabled' : ''}
+        onkeydown="if(event.key==='Enter') checkTranslate()">
+      <button class="trans-submit-btn" onclick="checkTranslate()" ${isCompleted ? 'disabled' : ''}>→</button>
+    </div>
+    <div class="trans-feedback" id="trans-fb"></div>
+  `;
+  document.getElementById('trans-counter').textContent = `${currentTransIdx + 1} / ${words.length}`;
+  document.getElementById('prev-trans-btn').disabled = currentTransIdx === 0;
+  document.getElementById('next-trans-btn').disabled = currentTransIdx === words.length - 1;
+}
+
+function prevTranslate() { if (currentTransIdx > 0) { currentTransIdx--; updateTranslateCard(); } }
+function nextTranslate() { if (currentTransIdx < words.length - 1) { currentTransIdx++; updateTranslateCard(); } }
+
+function checkTranslate() {
+  const inp = document.getElementById('trans-inp');
+  const fb = document.getElementById('trans-fb');
+  if (inp.disabled) return;
+  const val = inp.value.trim().toLowerCase();
+  const expected = words[currentTransIdx].en.toLowerCase();
+  if (val === expected) {
+    inp.classList.add('correct');
+    inp.disabled = true;
+    fb.textContent = `✅ Correct! "${words[currentTransIdx].en}"`;
+    fb.className = 'trans-feedback ok';
+    if (!transCompleted.has(currentTransIdx)) {
+      transCompleted.add(currentTransIdx);
+      transCorrect++;
+      updateTransScore();
+      fireConfetti(40);
+    }
+    document.querySelector('.trans-submit-btn').disabled = true;
+  } else {
+    inp.classList.add('wrong');
+    fb.textContent = `❌ Not quite. Try again!`;
+    fb.className = 'trans-feedback err';
+    setTimeout(() => { inp.classList.remove('wrong'); fb.textContent = ''; inp.value = ''; }, 1500);
+  }
+}
+
+function updateTransScore() {
+  document.getElementById('trans-score').textContent = `Correct: ${transCorrect} / ${words.length}`;
+  if (transCorrect === words.length) {
+    fireConfetti(200);
+    document.getElementById('trans-score').textContent = '🎉 All correct! Outstanding!';
+  }
+}
+
+// ─ INIT ──
+buildFlipCards();
+buildMatch();
+buildQuiz();
+buildSpelling();
+buildTranslate();
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('tab2').classList.contains('active')) {
+    buildMatch();
+  }
+});
+</script>
+</body>
+</html>
